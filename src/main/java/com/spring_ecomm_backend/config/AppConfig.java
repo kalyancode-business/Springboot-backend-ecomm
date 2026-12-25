@@ -15,6 +15,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.beans.factory.annotation.Value;
+import java.util.Arrays;
 
 import java.util.List;
 
@@ -22,6 +24,10 @@ import java.util.List;
 public class AppConfig {
     @Autowired
     private JwtFilter jwtFilter;
+
+    // ↓ Ye add karo
+    @Value("${app.cors.allowed-origins}")
+    private String allowedOrigins;
 
 
     @Bean
@@ -45,8 +51,11 @@ public class AppConfig {
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
+        // Naya line daalo:
+        config.setAllowedOrigins(Arrays.asList(allowedOrigins.split(",")));
+
         // Very permissive (development)
-        config.setAllowedOrigins(List.of("http://localhost:4200"));           // ← or List.of("https://your-frontend.com", "http://localhost:3000")
+        config.setAllowedOrigins(List.of("http://localhost:4200" , "https://your-frontend-url.vercel.app"));           // ← or List.of("https://your-frontend.com", "http://localhost:3000")
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setExposedHeaders(List.of("Authorization", "Content-Disposition"));  // if you need to expose custom headers

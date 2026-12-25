@@ -1,0 +1,30 @@
+# Build
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# Logs & OS
+*.log
+.DS_Store
+
+# Sensitive files (Important)
+src/main/resources/application.properties
+src/main/resources/application-*.properties
+
+# Maven
+.mvn/
