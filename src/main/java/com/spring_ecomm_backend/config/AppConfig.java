@@ -34,6 +34,7 @@ public class AppConfig {
                 .sessionManagement(sessionConfig ->
                         sessionConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/products/**").permitAll()
                         .requestMatchers("/api/**").authenticated()
                         .requestMatchers("/auth/login", "/auth/register").permitAll()
                         .anyRequest().permitAll()
